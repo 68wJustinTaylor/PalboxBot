@@ -1,38 +1,37 @@
-import os
+import asyncio
 
 import discord
 from discord.ext import commands
-from dotenv import load_dotenv
 
-print("Starting PalboxBot...")
+from config.settings import settings
+from utils.logger import setup_logger
 
-load_dotenv()
+logger = setup_logger()
 
-DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
-
-if DISCORD_TOKEN is None:
+if settings.DISCORD_TOKEN is None:
     raise ValueError("DISCORD_TOKEN was not found. Check your .env file.")
 
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix=".", intents=intents)
+bot = commands.Bot(command_prefix=settings.COMMAND_PREFIX, intents=intents)
 
 
 @bot.event
 async def on_ready():
-    print(f"Logged in as {bot.user}")
-    print("PalboxBot is online and ready.")
-
-@bot.event
-async def on_message(message: discord.Message):
-    print(f"[MESSAGE] {message.author}: {message.content}")
-
-    await bot.process_commands(message)
-
-@bot.command(name="ping")
-async def ping(ctx):
-    await ctx.send("Pong! PalboxBot is online.")
+    logger.info(f"Logged in as {bot.user}")
+    logger.info(f"{settings.BOT_NAME} v{settings.VERSION} is online and ready.")
 
 
-bot.run(DISCORD_TOKEN)
+async def load_cogs():
+    await bot.load_extension("cogs.general")
+    logger.info("Loaded cog: general")
+
+
+async def main():
+    async with bot:
+        await load_cogs()
+        await bot.start(settings.DISCORD_TOKEN)
+
+
+asyncio.run(main())
