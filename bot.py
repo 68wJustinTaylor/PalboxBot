@@ -1,10 +1,15 @@
 import asyncio
 
 import discord
+
 from discord.ext import commands
 
-from config.settings import settings
-from utils.logger import setup_logger
+from core.database import DatabaseManager
+from core.logger import setup_logger
+from core.settings import settings
+
+from core.settings import settings
+from core.logger import setup_logger
 
 logger = setup_logger()
 
@@ -30,6 +35,10 @@ async def load_cogs():
 
 async def main():
     async with bot:
+
+        database = DatabaseManager()
+        database.initialize()
+
         await load_cogs()
         await bot.start(settings.DISCORD_TOKEN)
 
