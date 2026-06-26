@@ -6,6 +6,22 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 
 ---
 
+## [0.4.0] - 2026-06-26
+
+### Added
+- Added `.passport` command for viewing citizen profiles.
+- Added player lookup functionality to `PlayerRepository`.
+- Added player retrieval service to `PlayerService`.
+- Added citizen passport embed with Discord avatar.
+- Added formatted registration date display.
+
+### Improved
+- Changed registration embed label from "Player" to "Citizen".
+- Improved registration date formatting to a human-readable format.
+- Continued layering architecture between Commands → Services → Repository → Database.
+
+---
+
 ## [0.3.0] - 2026-06-24
 
 ### Added

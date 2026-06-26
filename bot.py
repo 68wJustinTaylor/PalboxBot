@@ -28,6 +28,11 @@ async def on_ready():
     logger.info(f"{settings.BOT_NAME} v{settings.VERSION} is online and ready.")
     logger.info(f"Loaded commands: {[command.name for command in bot.commands]}")
 
+@bot.event
+async def on_command_error(ctx: commands.Context, error: commands.CommandError):
+    logger.error(f"Command error in {ctx.command}: {error}", exc_info=error)
+    await ctx.send(f"Command error: `{type(error).__name__}: {error}`")
+
 async def load_cogs():
     await bot.load_extension("cogs.general")
     logger.info("Loaded cog: general")

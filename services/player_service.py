@@ -38,3 +38,8 @@ class PlayerService:
         self.repository.create_player(player)
 
         return player
+    
+    def get_player(self, discord_id: int) -> Player | None:
+        """Return a registered player by Discord ID."""
+
+        return self.repository.get_player(discord_id)

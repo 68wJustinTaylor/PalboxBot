@@ -65,6 +65,42 @@ class General(commands.Cog):
 
         await ctx.send(embed=embed)
 
+    @commands.command(name="passport")
+    async def passport(self, ctx: commands.Context) -> None:
+        """Display a registered player's Palbox Passport."""
+
+        player = self.bot.player_service.get_player(ctx.author.id)
+
+        if player is None:
+            await ctx.send("You are not registered yet. Use `.register` first.")
+            return
+
+        registered_date = datetime.fromisoformat(player.registered_at)
+
+        embed = discord.Embed(
+            title="🪪 Palbox Passport",
+            description="Official citizen profile for Palbox Online.",
+            color=0x00BFFF,
+        )
+
+        embed.set_thumbnail(url=ctx.author.display_avatar.url)
+
+        embed.add_field(name="Citizen", value=player.display_name, inline=True)
+        embed.add_field(name="Reputation", value=str(player.reputation), inline=True)
+        embed.add_field(
+            name="Registered",
+            value=registered_date.strftime("%B %d, %Y"),
+            inline=False,
+        )
+
+        embed.add_field(name="Community Rank", value="Explorer", inline=True)
+        embed.add_field(name="Trades", value="Coming Soon", inline=True)
+        embed.add_field(name="Achievements", value="Coming Soon", inline=True)
+
+        embed.set_footer(text="Palbox Online • Citizen Passport")
+
+        await ctx.send(embed=embed)
+
 async def setup(bot: commands.Bot) -> None:
     """Load the General cog."""
 

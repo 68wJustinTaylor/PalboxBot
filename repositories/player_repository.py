@@ -2,8 +2,6 @@
 Repository responsible for player database operations.
 """
 
-import sqlite3
-
 from core.database import Database
 from models.player import Player
 
@@ -53,3 +51,35 @@ class PlayerRepository:
         )
 
         self.database.commit()
+
+    def get_player(self, discord_id: int) -> Player | None:
+        """Return a player by Discord ID, or None if not found."""
+
+        cursor = self.database.cursor()
+
+        cursor.execute(
+            """
+            SELECT
+                discord_id,
+                discord_username,
+                display_name,
+                reputation,
+                registered_at
+            FROM players
+            WHERE discord_id = ?
+            """,
+            (discord_id,),
+        )
+
+        row = cursor.fetchone()
+
+        if row is None:
+            return None
+
+        return Player(
+            discord_id=row[0],
+            discord_username=row[1],
+            display_name=row[2],
+            reputation=row[3],
+            registered_at=row[4],
+        )
