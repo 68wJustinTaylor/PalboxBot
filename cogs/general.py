@@ -1,15 +1,71 @@
+"""
+General commands for PalboxBot.
+"""
+
 import discord
+from datetime import datetime
 from discord.ext import commands
 
 
 class General(commands.Cog):
+    """General community commands."""
+
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
     @commands.command(name="ping")
-    async def ping(self, ctx: commands.Context):
+    async def ping(self, ctx: commands.Context) -> None:
+        """Check if PalboxBot is online."""
+
         await ctx.send("Pong! PalboxBot is online.")
 
+    @commands.command(name="register")
+    async def register(self, ctx: commands.Context) -> None:
+        """Register a Discord member as a Palbox Online player."""
 
-async def setup(bot: commands.Bot):
+        player = self.bot.player_service.register_player(
+            discord_id=ctx.author.id,
+            discord_username=ctx.author.name,
+            display_name=ctx.author.display_name,
+        )
+
+        if player is None:
+            await ctx.send("You are already registered with Palbox Online.")
+            return
+
+        embed = discord.Embed(
+            title="🎉 Welcome to Palbox Online!",
+            description="Your Palbox Online registration is complete.",
+            color=0x00BFFF,
+        )
+
+        embed.add_field(
+            name="Citizen",
+            value=player.display_name,
+            inline=True,
+        )
+
+        embed.add_field(
+            name="Reputation",
+            value=str(player.reputation),
+            inline=True,
+        )
+
+        registered_date = datetime.fromisoformat(player.registered_at)
+
+        embed.add_field(
+            name="Registered",
+            value=registered_date.strftime("%B %d, %Y"),
+            inline=False,
+        )
+
+        embed.set_footer(
+            text="Use .passport soon to view your Palbox Passport."
+        )
+
+        await ctx.send(embed=embed)
+
+async def setup(bot: commands.Bot) -> None:
+    """Load the General cog."""
+
     await bot.add_cog(General(bot))

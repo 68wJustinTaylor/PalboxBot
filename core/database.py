@@ -4,7 +4,8 @@ Database management for PalboxBot.
 Responsible for:
 - Opening the SQLite database
 - Creating tables
-- Returning database connections
+- Returning database cursors
+- Committing database transactions
 """
 
 from pathlib import Path
@@ -17,32 +18,53 @@ logger = setup_logger()
 DATABASE_PATH = Path("data") / "palbox.db"
 
 
-class DatabaseManager:
-    """Handles SQLite database initialization."""
+class Database:
+    """Handles SQLite database connection and initialization."""
 
     def __init__(self):
         DATABASE_PATH.parent.mkdir(exist_ok=True)
 
-        self.connection = sqlite3.connect(DATABASE_PATH)
+        self.connection = sqlite3.connect(
+            DATABASE_PATH,
+            check_same_thread=False,
+        )
 
         logger.info("Database connection established.")
 
-    def initialize(self):
+    def initialize(self) -> None:
         """Create database tables if they do not exist."""
 
         cursor = self.connection.cursor()
 
-        cursor.execute("""
-        CREATE TABLE IF NOT EXISTS players (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            discord_id INTEGER UNIQUE NOT NULL,
-            username TEXT NOT NULL,
-            display_name TEXT,
-            reputation INTEGER DEFAULT 0,
-            created_at TEXT NOT NULL
-        );
-        """)
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS players (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                discord_id INTEGER UNIQUE NOT NULL,
+                discord_username TEXT NOT NULL,
+                display_name TEXT NOT NULL,
+                reputation INTEGER DEFAULT 0,
+                registered_at TEXT NOT NULL,
+                last_seen TEXT
+            );
+            """
+        )
 
         self.connection.commit()
 
         logger.info("Players table verified.")
+
+    def cursor(self) -> sqlite3.Cursor:
+        """Return a database cursor."""
+
+        return self.connection.cursor()
+
+    def commit(self) -> None:
+        """Commit the current transaction."""
+
+        self.connection.commit()
+
+    def close(self) -> None:
+        """Close the database connection."""
+
+        self.connection.close()

@@ -4,12 +4,12 @@ import discord
 
 from discord.ext import commands
 
-from core.database import DatabaseManager
-from core.logger import setup_logger
-from core.settings import settings
+from core.database import Database
+from repositories.player_repository import PlayerRepository
+from services.player_service import PlayerService
 
-from core.settings import settings
 from core.logger import setup_logger
+from core.settings import settings
 
 logger = setup_logger()
 
@@ -26,7 +26,7 @@ bot = commands.Bot(command_prefix=settings.COMMAND_PREFIX, intents=intents)
 async def on_ready():
     logger.info(f"Logged in as {bot.user}")
     logger.info(f"{settings.BOT_NAME} v{settings.VERSION} is online and ready.")
-
+    logger.info(f"Loaded commands: {[command.name for command in bot.commands]}")
 
 async def load_cogs():
     await bot.load_extension("cogs.general")
@@ -36,8 +36,11 @@ async def load_cogs():
 async def main():
     async with bot:
 
-        database = DatabaseManager()
+        database = Database()
         database.initialize()
+
+        player_repository = PlayerRepository(database)
+        bot.player_service = PlayerService(player_repository)
 
         await load_cogs()
         await bot.start(settings.DISCORD_TOKEN)
