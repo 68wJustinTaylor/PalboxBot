@@ -8,59 +8,58 @@ A custom Discord bot and community platform built for **Palbox Online**.
 
 # Overview
 
-PalboxBot is designed to be more than a traditional Discord bot. It serves as the foundation for the **Palbox Online** community by providing player profiles, trading tools, reputation tracking, server automation, event management, and future Palworld server integration.
+PalboxBot is designed to be more than a traditional Discord bot. It serves as the digital backbone of the **Palbox Online** community by providing citizen registration, digital passports, community progression, and a foundation for future event management and Palworld server integration.
+
+Rather than replacing in-game systems, PalboxBot complements them by giving players a persistent community identity and rewarding participation through events, titles, and community recognition.
 
 ---
 
 # Current Features
 
-- ✅ Discord Bot Framework
-- ✅ Prefix Command System (`.command`)
-- ✅ Cog-Based Architecture
-- ✅ Centralized Configuration Management
-- ✅ Centralized Logging
-- ✅ Automatic SQLite Database Creation
-- ✅ Automatic Database Initialization
-- ✅ Git Version Control
-- ✅ Changelog Tracking
+- ✅ Citizen Registration (`.register`)
+- 🪪 Citizen Passports (`.passport`)
+- ⭐ Community Stars
+- 👑 Discord Community Rank Detection
+- 🗄️ SQLite Database
+- 🧱 Layered Architecture (Commands → Services → Repository → Database)
+- 📝 Structured Logging
+- ⚙️ Centralized Configuration
 
-Current Commands:
+## Current Commands
 
 ```text
 .ping
+.register
+.passport
 ```
 
 ---
 
 # Planned Features
 
-## Player System
-
-- Player Registration
-- Palbox Passport
-- Reputation System
-- Community Statistics
-
-## Trading
-
-- Trading Post
-- Trader Reputation
-- Marketplace Listings
-
-## Palworld
-
-- Breeding Database
-- Pal Registry
-- Boss Tracking
-- Server Status
-- Online Player List
-
 ## Community
 
-- Event Management
-- Achievement System
-- Leaderboards
-- Auto Roles
+- ⭐ Community Star System
+- 👑 Current Event Titles
+- 🏆 Event Title History
+- 🎉 Community Event Management
+- 📊 Community Leaderboards
+- 🤝 Community Statistics
+
+## Palworld Integration
+
+- 🌐 Server Status
+- 👥 Online Player List
+- 📢 Automated Restart Notifications
+- 🔔 Server Announcements
+
+## Future Expansion
+
+- 📅 Event Scheduling
+- 🏅 Seasonal Events
+- 🎁 Community Rewards
+- 📈 Community Analytics
+- 🌍 Web Dashboard
 
 ---
 
@@ -73,7 +72,6 @@ PalboxBot/
 ├── cogs/
 ├── core/
 ├── data/
-├── database/
 ├── logs/
 ├── models/
 ├── repositories/
@@ -92,7 +90,7 @@ PalboxBot/
 
 # Architecture
 
-PalboxBot follows a layered architecture.
+PalboxBot follows a layered architecture to separate Discord interactions, business logic, and data access.
 
 ```text
 Discord
@@ -110,7 +108,7 @@ Repositories
 SQLite Database
 ```
 
-This separation keeps Discord, business logic, and database operations independent and maintainable.
+This architecture makes the project easier to maintain, test, and expand as new systems are introduced.
 
 ---
 
@@ -126,7 +124,7 @@ This separation keeps Discord, business logic, and database operations independe
 
 # Development Philosophy
 
-PalboxBot is being developed using modern software engineering principles:
+PalboxBot is built using modern software engineering principles:
 
 - Separation of Concerns
 - Layered Architecture
@@ -140,28 +138,39 @@ PalboxBot is being developed using modern software engineering principles:
 
 # Roadmap
 
-## Milestone 1 ✅
+## ✅ Milestone 1 – Project Foundation
+
 - Discord Bot Setup
 - Prefix Commands
 - Virtual Environment
 - Git Repository
 
-## Milestone 2 ✅
+## ✅ Milestone 2 – Core Architecture
+
 - Cog Architecture
 - Configuration Manager
 - Logging Infrastructure
 
-## Milestone 3 🚧
+## ✅ Milestone 3 – Data Layer
+
 - SQLite Integration
 - Player Model
 - Repository Pattern
+- Service Layer
 
-## Future Milestones
+## ✅ Milestone 4 – Citizen System
 
-- Player Profiles
-- Trading System
-- Reputation
-- Achievements
-- Event System
-- Palworld Server Integration
-- Dashboard
+- Citizen Registration
+- Citizen Passports
+- Community Stars
+- Community Rank Detection
+
+## 🚧 Upcoming Milestones
+
+- Community Star Awards
+- Event Title System
+- Event Management
+- Server Status Integration
+- Community Leaderboards
+- Palworld Server Automation
+- Web Dashboard

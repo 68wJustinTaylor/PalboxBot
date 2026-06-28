@@ -15,7 +15,7 @@ class Player:
     discord_id: int
     discord_username: str
     display_name: str
-    reputation: int = 0
+    stars: int = 0
     registered_at: str = ""
 
     def __post_init__(self) -> None:

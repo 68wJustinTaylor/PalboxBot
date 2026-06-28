@@ -2,8 +2,9 @@
 General commands for PalboxBot.
 """
 
-import discord
 from datetime import datetime
+
+import discord
 from discord.ext import commands
 
 
@@ -12,6 +13,27 @@ class General(commands.Cog):
 
     def __init__(self, bot: commands.Bot):
         self.bot = bot
+
+    def get_community_rank(self, member: discord.Member) -> str:
+        """Return the highest Palbox Online community rank for a member."""
+
+        rank_order = [
+            "Founder",
+            "Overseer",
+            "Warden",
+            "Founding Member",
+            "Settler",
+            "New Arrival",
+        ]
+
+        member_role_names = [role.name for role in member.roles]
+
+        for rank in rank_order:
+            for role_name in member_role_names:
+                if rank in role_name:
+                    return rank
+
+        return "Unranked"
 
     @commands.command(name="ping")
     async def ping(self, ctx: commands.Context) -> None:
@@ -33,35 +55,23 @@ class General(commands.Cog):
             await ctx.send("You are already registered with Palbox Online.")
             return
 
+        registered_date = datetime.fromisoformat(player.registered_at)
+
         embed = discord.Embed(
             title="🎉 Welcome to Palbox Online!",
             description="Your Palbox Online registration is complete.",
             color=0x00BFFF,
         )
 
-        embed.add_field(
-            name="Citizen",
-            value=player.display_name,
-            inline=True,
-        )
-
-        embed.add_field(
-            name="Reputation",
-            value=str(player.reputation),
-            inline=True,
-        )
-
-        registered_date = datetime.fromisoformat(player.registered_at)
-
+        embed.add_field(name="Citizen", value=player.display_name, inline=True)
+        embed.add_field(name="Stars", value=str(player.stars), inline=True)
         embed.add_field(
             name="Registered",
             value=registered_date.strftime("%B %d, %Y"),
             inline=False,
         )
 
-        embed.set_footer(
-            text="Use .passport soon to view your Palbox Passport."
-        )
+        embed.set_footer(text="Use .passport soon to view your Palbox Passport.")
 
         await ctx.send(embed=embed)
 
@@ -76,6 +86,7 @@ class General(commands.Cog):
             return
 
         registered_date = datetime.fromisoformat(player.registered_at)
+        community_rank = self.get_community_rank(ctx.author)
 
         embed = discord.Embed(
             title="🪪 Palbox Passport",
@@ -86,20 +97,31 @@ class General(commands.Cog):
         embed.set_thumbnail(url=ctx.author.display_avatar.url)
 
         embed.add_field(name="Citizen", value=player.display_name, inline=True)
-        embed.add_field(name="Reputation", value=str(player.reputation), inline=True)
+        embed.add_field(name="Stars", value=str(player.stars), inline=True)
+        embed.add_field(name="\u200b", value="\u200b", inline=True)
+
         embed.add_field(
             name="Registered",
             value=registered_date.strftime("%B %d, %Y"),
-            inline=False,
+            inline=True,
         )
 
-        embed.add_field(name="Community Rank", value="Explorer", inline=True)
-        embed.add_field(name="Trades", value="Coming Soon", inline=True)
-        embed.add_field(name="Achievements", value="Coming Soon", inline=True)
+        embed.add_field(
+            name="Community Rank",
+            value=community_rank,
+            inline=True,
+        )
+
+        embed.add_field(name="\u200b", value="\u200b", inline=True)
+
+        embed.add_field(name="Current Title", value="None", inline=True)
+        embed.add_field(name="Event Titles", value="None", inline=True)
+        embed.add_field(name="\u200b", value="\u200b", inline=True)
 
         embed.set_footer(text="Palbox Online • Citizen Passport")
 
         await ctx.send(embed=embed)
+
 
 async def setup(bot: commands.Bot) -> None:
     """Load the General cog."""

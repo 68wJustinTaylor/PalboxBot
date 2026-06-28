@@ -36,7 +36,7 @@ class PlayerRepository:
                 discord_id,
                 discord_username,
                 display_name,
-                reputation,
+                stars,
                 registered_at
             )
             VALUES (?, ?, ?, ?, ?)
@@ -45,7 +45,7 @@ class PlayerRepository:
                 player.discord_id,
                 player.discord_username,
                 player.display_name,
-                player.reputation,
+                player.stars,
                 player.registered_at,
             ),
         )
@@ -63,7 +63,7 @@ class PlayerRepository:
                 discord_id,
                 discord_username,
                 display_name,
-                reputation,
+                stars,
                 registered_at
             FROM players
             WHERE discord_id = ?
@@ -80,6 +80,6 @@ class PlayerRepository:
             discord_id=row[0],
             discord_username=row[1],
             display_name=row[2],
-            reputation=row[3],
+            stars=row[3],
             registered_at=row[4],
         )

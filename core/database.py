@@ -43,7 +43,7 @@ class Database:
                 discord_id INTEGER UNIQUE NOT NULL,
                 discord_username TEXT NOT NULL,
                 display_name TEXT NOT NULL,
-                reputation INTEGER DEFAULT 0,
+                stars INTEGER DEFAULT 0,
                 registered_at TEXT NOT NULL,
                 last_seen TEXT
             );

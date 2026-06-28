@@ -6,6 +6,26 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 
 ---
 
+## [0.5.0] - 2026-06-28
+
+### Added
+- Community Stars system for registered citizens.
+- Community Rank detection based on Discord roles.
+- Current Title placeholder on citizen passports.
+- Event Titles placeholder on citizen passports.
+
+### Changed
+- Renamed **Reputation** to **Stars** throughout the project.
+- Redesigned the citizen passport layout for improved readability.
+- Updated citizen profile structure to better reflect Palbox Online's community progression.
+- Refactored passport fields to support future event titles and community features.
+
+### Removed
+- Removed Discord trading references from citizen passports.
+- Removed achievement placeholders in favor of event-based titles.
+
+---
+
 ## [0.4.0] - 2026-06-26
 
 ### Added
@@ -15,8 +35,8 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 - Added citizen passport embed with Discord avatar.
 - Added formatted registration date display.
 
-### Improved
-- Changed registration embed label from "Player" to "Citizen".
+### Changed
+- Changed registration embed label from **Player** to **Citizen**.
 - Improved registration date formatting to a human-readable format.
 - Continued layering architecture between Commands → Services → Repository → Database.
 
@@ -25,14 +45,14 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 ## [0.3.0] - 2026-06-24
 
 ### Added
-- SQLite database integration
-- Automatic database initialization during application startup
-- Automatic creation of the `players` table
-- Centralized `DatabaseManager`
-- Layered application architecture
-- Foundation for the Repository Pattern
-- Foundation for the Player data model
-- Improved startup sequence with database initialization before cog loading
+- SQLite database integration.
+- Automatic database initialization during application startup.
+- Automatic creation of the `players` table.
+- Centralized database management.
+- Layered application architecture.
+- Foundation for the Repository pattern.
+- Foundation for the Player data model.
+- Improved startup sequence with database initialization before cog loading.
 
 ### Changed
 - Refactored project structure to support future models, repositories, and services.
@@ -43,10 +63,10 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 ## [0.2.0] - 2026-06-24
 
 ### Added
-- Cog-based architecture
-- Configuration management
-- Centralized logging
-- Prefix command system (`.command`)
+- Cog-based architecture.
+- Configuration management.
+- Centralized logging.
+- Prefix command system (`.command`).
 
 ### Changed
 - Refactored bot startup to support dynamic cog loading.
@@ -57,10 +77,10 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 ## [0.1.0] - 2026-06-24
 
 ### Added
-- Initial Discord bot framework
-- Discord API integration
-- `.ping` command
-- Virtual environment configuration
-- Git repository initialization
-- Project documentation
-- Initial project structure
+- Initial Discord bot framework.
+- Discord API integration.
+- `.ping` command.
+- Virtual environment configuration.
+- Git repository initialization.
+- Initial project documentation.
+- Initial project structure.
