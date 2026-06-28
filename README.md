@@ -14,11 +14,12 @@ Rather than replacing in-game systems, PalboxBot complements them by giving play
 
 ---
 
-# Current Features
+## Current Features
 
 - ✅ Citizen Registration (`.register`)
 - 🪪 Citizen Passports (`.passport`)
-- ⭐ Community Stars
+- ⭐ Community Stars (`.stars`)
+- 🏆 Interactive Community Stars Leaderboard (`.starslb`)
 - 👑 Discord Community Rank Detection
 - 🗄️ SQLite Database
 - 🧱 Layered Architecture (Commands → Services → Repository → Database)
@@ -31,6 +32,8 @@ Rather than replacing in-game systems, PalboxBot complements them by giving play
 .ping
 .register
 .passport
+.stars @user
+.starslb
 ```
 
 ---
@@ -43,6 +46,7 @@ Rather than replacing in-game systems, PalboxBot complements them by giving play
 - 👑 Current Event Titles
 - 🏆 Event Title History
 - 🎉 Community Event Management
+- 📅 Event Scheduling
 - 📊 Community Leaderboards
 - 🤝 Community Statistics
 
@@ -165,12 +169,18 @@ PalboxBot is built using modern software engineering principles:
 - Community Stars
 - Community Rank Detection
 
+## ✅ Milestone 5 – Community Stars
+
+- Community Star System
+- 12-Hour Star Cooldown
+- Community Star Validation
+- Interactive Paginated Leaderboard
+- Owner-Only Leaderboard Controls
+
 ## 🚧 Upcoming Milestones
 
-- Community Star Awards
 - Event Title System
-- Event Management
+- Community Events
 - Server Status Integration
-- Community Leaderboards
 - Palworld Server Automation
 - Web Dashboard

@@ -8,6 +8,9 @@ from core.database import Database
 from repositories.player_repository import PlayerRepository
 from services.player_service import PlayerService
 
+from repositories.star_repository import StarRepository
+from services.star_service import StarService
+
 from core.logger import setup_logger
 from core.settings import settings
 
@@ -45,7 +48,10 @@ async def main():
         database.initialize()
 
         player_repository = PlayerRepository(database)
+        star_repository = StarRepository(database)
+
         bot.player_service = PlayerService(player_repository)
+        bot.star_service = StarService(star_repository)
 
         await load_cogs()
         await bot.start(settings.DISCORD_TOKEN)

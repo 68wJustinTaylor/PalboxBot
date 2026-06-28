@@ -6,6 +6,24 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 
 ---
 
+## [0.6.0] - 2026-06-28
+
+### Added
+- Added Community Star awarding with the `.stars` command.
+- Added Community Star cooldown system (12-hour cooldown).
+- Added validation preventing self-star and bot-star abuse.
+- Added `StarRepository` and `StarService`.
+- Added interactive paginated Community Stars leaderboard (`.starslb`).
+- Added owner-only leaderboard controls using Discord UI Views.
+- Added `star_awards` database table for persistent Community Star tracking.
+
+### Changed
+- Refactored Community Stars into their own repository and service layer.
+- Updated database initialization to support Community Star tracking.
+- Improved project architecture with dedicated leaderboard UI components.
+
+---
+
 ## [0.5.0] - 2026-06-28
 
 ### Added

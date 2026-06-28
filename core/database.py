@@ -50,9 +50,20 @@ class Database:
             """
         )
 
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS star_awards (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                giver_id INTEGER NOT NULL,
+                receiver_id INTEGER NOT NULL,
+                awarded_at TEXT NOT NULL
+            );
+            """
+        )
+
         self.connection.commit()
 
-        logger.info("Players table verified.")
+        logger.info("Database tables verified.")
 
     def cursor(self) -> sqlite3.Cursor:
         """Return a database cursor."""

@@ -1,6 +1,7 @@
 """
 General commands for PalboxBot.
 """
+from utils.leaderboard_view import StarsLeaderboardView
 
 from datetime import datetime
 
@@ -121,6 +122,55 @@ class General(commands.Cog):
         embed.set_footer(text="Palbox Online • Citizen Passport")
 
         await ctx.send(embed=embed)
+
+
+    @commands.command(name="stars")
+    async def stars(self, ctx: commands.Context, member: discord.Member) -> None:
+        """Award one Community Star to another registered citizen."""
+
+        receiver = self.bot.player_service.get_player(member.id)
+
+        if receiver is None:
+            await ctx.send(f"⭐ {member.display_name} is not registered yet.")
+            return
+
+        can_award, error_message = self.bot.star_service.can_award_star(
+            giver=ctx.author,
+            receiver=member,
+        )
+
+        if not can_award:
+            await ctx.send(error_message)
+            return
+
+        self.bot.star_service.award_star(
+            giver=ctx.author,
+            receiver=member,
+        )
+
+        updated_receiver = self.bot.player_service.get_player(member.id)
+
+        await ctx.send(
+            f"⭐ {ctx.author.display_name} awarded 1 star to "
+            f"{member.display_name}! They now have "
+            f"**{updated_receiver.stars}** stars."
+        )
+
+    @commands.command(name="starslb")
+    async def stars_leaderboard(self, ctx: commands.Context) -> None:
+        """Display the paginated Community Stars leaderboard."""
+
+        leaderboard = self.bot.star_service.get_leaderboard()
+
+        view = StarsLeaderboardView(
+            leaderboard=leaderboard,
+            owner_id=ctx.author.id,
+        )
+
+        await ctx.send(
+            embed=view.build_embed(),
+            view=view,
+        )
 
 
 async def setup(bot: commands.Bot) -> None:
