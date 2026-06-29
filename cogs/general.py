@@ -7,6 +7,7 @@ from datetime import datetime
 
 import discord
 from discord.ext import commands
+from core.settings import settings
 
 
 class General(commands.Cog):
@@ -61,7 +62,7 @@ class General(commands.Cog):
         embed = discord.Embed(
             title="🎉 Welcome to Palbox Online!",
             description="Your Palbox Online registration is complete.",
-            color=0x00BFFF,
+            color=settings.EMBED_COLOR,
         )
 
         embed.add_field(name="Citizen", value=player.display_name, inline=True)
@@ -92,7 +93,7 @@ class General(commands.Cog):
         embed = discord.Embed(
             title="🪪 Palbox Passport",
             description="Official citizen profile for Palbox Online.",
-            color=0x00BFFF,
+            color=settings.EMBED_COLOR,
         )
 
         embed.set_thumbnail(url=ctx.author.display_avatar.url)

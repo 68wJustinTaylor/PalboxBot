@@ -13,5 +13,11 @@ class Settings:
 
     DISCORD_TOKEN: str | None = os.getenv("DISCORD_TOKEN")
 
+    NEW_ARRIVAL_ROLE_ID: int = int(os.getenv("NEW_ARRIVAL_ROLE_ID"))
+    SETTLER_ROLE_ID: int = int(os.getenv("SETTLER_ROLE_ID"))
+    WELCOME_CHANNEL_ID: int = int(os.getenv("WELCOME_CHANNEL_ID"))
+    RULES_CHANNEL_ID: int = int(os.getenv("RULES_CHANNEL_ID"))
+    RULES_MESSAGE_ID: int = int(os.getenv("RULES_MESSAGE_ID"))
+    RULES_REACTION: str = os.getenv("RULES_REACTION", "✅")    
 
 settings = Settings()

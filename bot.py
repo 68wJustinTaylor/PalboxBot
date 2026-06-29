@@ -21,6 +21,7 @@ if settings.DISCORD_TOKEN is None:
 
 intents = discord.Intents.default()
 intents.message_content = True
+intents.members = True
 
 bot = commands.Bot(command_prefix=settings.COMMAND_PREFIX, intents=intents)
 
@@ -39,6 +40,9 @@ async def on_command_error(ctx: commands.Context, error: commands.CommandError):
 async def load_cogs():
     await bot.load_extension("cogs.general")
     logger.info("Loaded cog: general")
+
+    await bot.load_extension("cogs.onboarding")
+    logger.info("Loaded cog: onboarding")
 
 
 async def main():

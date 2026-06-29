@@ -8,23 +8,45 @@ A custom Discord bot and community platform built for **Palbox Online**.
 
 # Overview
 
-PalboxBot is designed to be more than a traditional Discord bot. It serves as the digital backbone of the **Palbox Online** community by providing citizen registration, digital passports, community progression, and a foundation for future event management and Palworld server integration.
+PalboxBot is the official Discord bot powering the **Palbox Online** community. It provides immersive onboarding, persistent citizen profiles, community engagement systems, server automation, and will eventually integrate directly with the Palworld dedicated server.
 
-Rather than replacing in-game systems, PalboxBot complements them by giving players a persistent community identity and rewarding participation through events, titles, and community recognition.
+Rather than functioning as a traditional utility bot, PalboxBot is designed to reinforce the identity and progression of every community member—from their first day as a **New Arrival** to becoming a recognized **Citizen**, **Champion**, and beyond.
 
 ---
 
 ## Current Features
 
+### Community Onboarding
+
+- 👋 Automatic Welcome Embeds
+- 🌱 Automatic New Arrival role assignment
+- ✅ Rules acceptance verification
+- 🏕️ Automatic promotion to Settler
+- 🎉 Settler congratulations embeds
+
+### Citizen System
+
 - ✅ Citizen Registration (`.register`)
 - 🪪 Citizen Passports (`.passport`)
-- ⭐ Community Stars (`.stars`)
+- ⭐ Community Stars
+- 👑 Automatic Discord Community Rank Detection
+
+### Community Features
+
 - 🏆 Interactive Community Stars Leaderboard (`.starslb`)
-- 👑 Discord Community Rank Detection
+- ⭐ Award Community Stars (`.stars @member`)
+- ⏳ 12-hour cooldown enforcement
+- 📄 Paginated leaderboard with interactive buttons
+
+### Infrastructure
+
 - 🗄️ SQLite Database
 - 🧱 Layered Architecture (Commands → Services → Repository → Database)
 - 📝 Structured Logging
 - ⚙️ Centralized Configuration
+- 🎨 Centralized Embed Styling
+
+---
 
 ## Current Commands
 
@@ -32,38 +54,56 @@ Rather than replacing in-game systems, PalboxBot complements them by giving play
 .ping
 .register
 .passport
-.stars @user
+.stars @member
 .starslb
+```
+
+---
+
+# Community Progression
+
+Every player progresses naturally through the community.
+
+```text
+🌱 New Arrival
+        │
+        ▼
+🏕️ Settler
+        │
+        ▼
+🪪 Citizen
+        │
+        ▼
+⭐ Community Member
+        │
+        ▼
+👑 Event Champion
 ```
 
 ---
 
 # Planned Features
 
+## Citizen System
+
+- Citizen Titles
+- Event Titles
+
 ## Community
 
-- ⭐ Community Star System
-- 👑 Current Event Titles
-- 🏆 Event Title History
-- 🎉 Community Event Management
-- 📅 Event Scheduling
-- 📊 Community Leaderboards
-- 🤝 Community Statistics
+- King of the Hill Events
+- Fortress Raid Events
+- Event Win Tracking
+- Community Leaderboards
+- Seasonal Rankings
 
 ## Palworld Integration
 
-- 🌐 Server Status
-- 👥 Online Player List
-- 📢 Automated Restart Notifications
-- 🔔 Server Announcements
-
-## Future Expansion
-
-- 📅 Event Scheduling
-- 🏅 Seasonal Events
-- 🎁 Community Rewards
-- 📈 Community Analytics
-- 🌍 Web Dashboard
+- Live Server Status
+- Online Player List
+- Server Statistics
+- Economy Integration
+- Guild Tracking
 
 ---
 
@@ -94,13 +134,13 @@ PalboxBot/
 
 # Architecture
 
-PalboxBot follows a layered architecture to separate Discord interactions, business logic, and data access.
+PalboxBot follows a layered architecture.
 
 ```text
 Discord
     │
     ▼
-Cogs (Commands)
+Cogs (Commands & Events)
     │
     ▼
 Services
@@ -112,7 +152,7 @@ Repositories
 SQLite Database
 ```
 
-This architecture makes the project easier to maintain, test, and expand as new systems are introduced.
+This separation keeps Discord, business logic, and database operations independent, maintainable, and easy to expand.
 
 ---
 
@@ -128,7 +168,7 @@ This architecture makes the project easier to maintain, test, and expand as new 
 
 # Development Philosophy
 
-PalboxBot is built using modern software engineering principles:
+PalboxBot is developed using modern software engineering principles.
 
 - Separation of Concerns
 - Layered Architecture
@@ -137,50 +177,38 @@ PalboxBot is built using modern software engineering principles:
 - Semantic Versioning
 - Git-Based Development
 - Continuous Documentation
+- User Experience First
 
 ---
 
 # Roadmap
 
-## ✅ Milestone 1 – Project Foundation
+## v0.8.x – Community Events
 
-- Discord Bot Setup
-- Prefix Commands
-- Virtual Environment
-- Git Repository
+- King of the Hill Events
+- Fortress Raid Events
+- Event Winner Tracking
+- Temporary Champion Titles
+- Automatic Title Assignment & Expiration
+- Event Administration Commands
 
-## ✅ Milestone 2 – Core Architecture
+---
 
-- Cog Architecture
-- Configuration Manager
-- Logging Infrastructure
+## v0.9.x – Palworld Integration
 
-## ✅ Milestone 3 – Data Layer
+- Dedicated Server Status
+- Online Player List
+- Server Performance Monitoring
+- Automatic Server Announcements
+- Scheduled Restarts & Notifications
 
-- SQLite Integration
-- Player Model
-- Repository Pattern
-- Service Layer
+---
 
-## ✅ Milestone 4 – Citizen System
+## v1.0 – Community Platform
 
-- Citizen Registration
-- Citizen Passports
-- Community Stars
-- Community Rank Detection
-
-## ✅ Milestone 5 – Community Stars
-
-- Community Star System
-- 12-Hour Star Cooldown
-- Community Star Validation
-- Interactive Paginated Leaderboard
-- Owner-Only Leaderboard Controls
-
-## 🚧 Upcoming Milestones
-
-- Event Title System
-- Community Events
-- Server Status Integration
-- Palworld Server Automation
-- Web Dashboard
+- Live Community Dashboard
+- In-Game Economy Integration
+- Guild Management
+- Community Statistics
+- Administrative Tools
+- Public REST API (Future)

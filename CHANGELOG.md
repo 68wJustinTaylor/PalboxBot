@@ -6,6 +6,31 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 
 ---
 
+## [0.7.0] - 2026-06-28
+
+### Added
+
+#### Community Onboarding
+- Automatic 🌱 New Arrival role assignment for new Discord members.
+- Branded welcome embed introducing new members to Palbox Online.
+- Automatic rules acceptance detection using the official rules message.
+- Automatic promotion from 🌱 New Arrival to 🏕️ Settler after accepting the rules.
+- Branded congratulations embed celebrating new Settlers.
+
+#### Configuration
+- Added centralized Discord onboarding configuration through `.env`.
+- Added configurable Welcome Channel, Rules Channel, Rules Message, and role IDs.
+- Added centralized embed color configuration (`settings.EMBED_COLOR`).
+
+### Improved
+
+- Standardized embed styling across all PalboxBot features.
+- Enhanced the new member onboarding experience with guided community progression.
+- Refactored embeds to eliminate hardcoded branding colors.
+- Expanded logging for onboarding events and automatic role assignments.
+
+---
+
 ## [0.6.0] - 2026-06-28
 
 ### Added

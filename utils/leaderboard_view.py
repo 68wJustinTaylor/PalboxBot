@@ -6,6 +6,9 @@ import math
 
 import discord
 
+from core.settings import settings
+
+
 
 class StarsLeaderboardView(discord.ui.View):
     """Interactive paginated view for the Community Stars leaderboard."""
@@ -51,7 +54,7 @@ class StarsLeaderboardView(discord.ui.View):
         embed = discord.Embed(
             title="⭐ Community Stars Leaderboard",
             description="Top citizens ranked by Community Stars.",
-            color=0x00BFFF,
+            color=settings.EMBED_COLOR,
         )
 
         if not page_entries:
