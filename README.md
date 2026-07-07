@@ -1,6 +1,6 @@
 # PalboxBot
 
-A custom Discord bot and community platform built for **Palbox Online**.
+A custom Discord bot and companion platform built for **Palbox Online**.
 
 > **Status:** 🚧 Active Development
 
@@ -8,15 +8,15 @@ A custom Discord bot and community platform built for **Palbox Online**.
 
 # Overview
 
-PalboxBot is the official Discord bot powering the **Palbox Online** community. It provides immersive onboarding, persistent citizen profiles, community engagement systems, server automation, and will eventually integrate directly with the Palworld dedicated server.
+PalboxBot is the official Discord bot powering the **Palbox Online** community. It provides immersive onboarding, persistent citizen profiles, community engagement systems, a persistent player economy, and will eventually integrate directly with the Palworld dedicated server.
 
-Rather than functioning as a traditional utility bot, PalboxBot is designed to reinforce the identity and progression of every community member—from their first day as a **New Arrival** to becoming a recognized **Citizen**, **Champion**, and beyond.
+Rather than functioning as a traditional utility bot, PalboxBot is designed to reinforce the identity and progression of every community member—from their first day as a **New Arrival** to becoming a recognized **Settler** and eventually an active participant in the Palbox Online economy.
 
 ---
 
-## Current Features
+# Current Features
 
-### Community Onboarding
+## Community Onboarding
 
 - 👋 Automatic Welcome Embeds
 - 🌱 Automatic New Arrival role assignment
@@ -24,21 +24,39 @@ Rather than functioning as a traditional utility bot, PalboxBot is designed to r
 - 🏕️ Automatic promotion to Settler
 - 🎉 Settler congratulations embeds
 
-### Citizen System
+---
 
-- ✅ Citizen Registration (`.register`)
-- 🪪 Citizen Passports (`.passport`)
+## Citizen System
+
+- 🪪 Citizen Registration (`.register`)
+- 📜 Citizen Passports (`.passport`)
 - ⭐ Community Stars
 - 👑 Automatic Discord Community Rank Detection
 
-### Community Features
+---
 
-- 🏆 Interactive Community Stars Leaderboard (`.starslb`)
+## Community Features
+
 - ⭐ Award Community Stars (`.stars @member`)
-- ⏳ 12-hour cooldown enforcement
-- 📄 Paginated leaderboard with interactive buttons
+- 🏆 Interactive Community Stars Leaderboard (`.starslb`)
+- ⏳ 12-hour Community Star cooldown
+- 📄 Paginated leaderboard with Discord UI buttons
 
-### Infrastructure
+---
+
+## Economy
+
+- 🏦 PalBank (`.palbank`)
+- 💰 Persistent PalCredits accounts
+- 💸 Player-to-player transfers
+- 🛠️ Work system (`.work`)
+- ⏳ 8-hour work cooldown
+- 📜 Economy transaction history
+- 🎨 Standardized branded economy embeds
+
+---
+
+## Infrastructure
 
 - 🗄️ SQLite Database
 - 🧱 Layered Architecture (Commands → Services → Repository → Database)
@@ -48,21 +66,29 @@ Rather than functioning as a traditional utility bot, PalboxBot is designed to r
 
 ---
 
-## Current Commands
+# Current Commands
 
 ```text
 .ping
+
 .register
 .passport
+
 .stars @member
 .starslb
+
+.palbank
+.palbank @member
+.palbank transfer <amount> @member
+
+.work
 ```
 
 ---
 
 # Community Progression
 
-Every player progresses naturally through the community.
+Every player naturally progresses through the Palbox Online community.
 
 ```text
 🌱 New Arrival
@@ -84,26 +110,36 @@ Every player progresses naturally through the community.
 
 # Planned Features
 
-## Citizen System
+## Economy
 
-- Citizen Titles
-- Event Titles
+- Account Linking
+- Resource Shop
+- Starter Kits
+- Daily Rewards
+- Tiered Work Progression
+- Guild Banks
+
+---
 
 ## Community
 
-- King of the Hill Events
-- Fortress Raid Events
-- Event Win Tracking
-- Community Leaderboards
-- Seasonal Rankings
+- Community Titles
+- Event Titles
+- Expanded Community Leaderboards
+- Seasonal Community Challenges
+- Community Statistics
+
+---
 
 ## Palworld Integration
 
+- Steam / Xbox / PlayStation Account Linking
+- RCON Item Delivery
 - Live Server Status
 - Online Player List
 - Server Statistics
-- Economy Integration
 - Guild Tracking
+- Scheduled Server Announcements
 
 ---
 
@@ -152,7 +188,7 @@ Repositories
 SQLite Database
 ```
 
-This separation keeps Discord, business logic, and database operations independent, maintainable, and easy to expand.
+This separation keeps Discord interactions, business logic, and database operations independent, maintainable, and easy to expand.
 
 ---
 
@@ -173,6 +209,7 @@ PalboxBot is developed using modern software engineering principles.
 - Separation of Concerns
 - Layered Architecture
 - Repository Pattern
+- Service Pattern
 - Modular Design
 - Semantic Versioning
 - Git-Based Development
@@ -183,32 +220,55 @@ PalboxBot is developed using modern software engineering principles.
 
 # Roadmap
 
-## v0.8.x – Community Events
+## v0.8.x – Economy Foundation
 
-- King of the Hill Events
-- Fortress Raid Events
-- Event Winner Tracking
-- Temporary Champion Titles
-- Automatic Title Assignment & Expiration
-- Event Administration Commands
-
----
-
-## v0.9.x – Palworld Integration
-
-- Dedicated Server Status
-- Online Player List
-- Server Performance Monitoring
-- Automatic Server Announcements
-- Scheduled Restarts & Notifications
+- ✅ PalCredits
+- ✅ PalBank
+- ✅ Work System
+- ✅ Player Transfers
+- 🔄 Account Linking
+- 🔄 Resource Shop
+- 🔄 Starter Kits
+- 🔄 RCON Item Delivery
 
 ---
 
-## v1.0 – Community Platform
+## v0.9.0 – Launch Candidate
 
-- Live Community Dashboard
-- In-Game Economy Integration
+- Complete Economy
+- Full Palworld Integration
 - Guild Management
 - Community Statistics
 - Administrative Tools
-- Public REST API (Future)
+- Public REST API (Initial)
+- Launch Readiness
+
+---
+
+## v1.0.0 – Palbox Online Launch
+
+Official release of PalboxBot alongside the launch of Palbox Online.
+
+Features include:
+
+- Complete Economy
+- Account Linking
+- Resource Shop
+- Starter Kits
+- RCON Integration
+- Guild Management
+- Community Profiles
+- Administrative Tools
+- Community Statistics
+
+---
+
+# Version History
+
+See [CHANGELOG.md](CHANGELOG.md) for a complete history of project releases and notable changes.
+
+---
+
+# License
+
+This project is currently under private development for **Palbox Online**.

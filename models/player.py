@@ -17,6 +17,9 @@ class Player:
     display_name: str
     stars: int = 0
     registered_at: str = ""
+    game_account_type: str | None = None
+    game_account_id: str | None = None
+    starter_kit_claimed: int = 0
 
     def __post_init__(self) -> None:
         """Automatically populate the creation timestamp."""

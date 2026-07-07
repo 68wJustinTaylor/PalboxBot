@@ -6,6 +6,35 @@ The format is based on **Keep a Changelog**, and this project adheres to **Seman
 
 ---
 
+## [0.8.0] - 2026-07-06
+
+### Added
+
+#### Economy Foundation
+- Added the PalCredits economy system.
+- Added persistent economy accounts for every registered citizen.
+- Added economy transaction history tracking.
+- Added `.palbank` for viewing PalCredits balances.
+- Added `.palbank @member` for viewing another citizen's balance.
+- Added `.palbank transfer` for player-to-player transfers.
+- Added `.work` for earning PalCredits.
+- Added 8-hour cooldown enforcement for `.work`.
+
+#### Architecture
+- Added `EconomyRepository`.
+- Added `EconomyService`.
+- Added `EconomyTransaction` model.
+- Added `TransactionType` model.
+- Added reusable `EconomyView` embed builder.
+
+### Changed
+
+- Standardized economy embeds using the global `settings.EMBED_COLOR`.
+- Expanded layered architecture to support the PalCredits economy.
+- Continued separating presentation, business logic, and persistence.
+
+---
+
 ## [0.7.0] - 2026-06-28
 
 ### Added

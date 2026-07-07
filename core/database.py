@@ -45,7 +45,10 @@ class Database:
                 display_name TEXT NOT NULL,
                 stars INTEGER DEFAULT 0,
                 registered_at TEXT NOT NULL,
-                last_seen TEXT
+                last_seen TEXT,
+                game_account_type TEXT,
+                game_account_id TEXT,
+                starter_kit_claimed INTEGER DEFAULT 0
             );
             """
         )
@@ -57,6 +60,30 @@ class Database:
                 giver_id INTEGER NOT NULL,
                 receiver_id INTEGER NOT NULL,
                 awarded_at TEXT NOT NULL
+            );
+            """
+        )
+
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS economy_accounts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                discord_id INTEGER UNIQUE NOT NULL,
+                balance INTEGER DEFAULT 0
+            );
+            """
+        )
+
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS economy_transactions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                from_discord_id INTEGER,
+                to_discord_id INTEGER,
+                amount INTEGER NOT NULL,
+                transaction_type TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                note TEXT
             );
             """
         )

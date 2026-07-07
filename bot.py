@@ -11,6 +11,9 @@ from services.player_service import PlayerService
 from repositories.star_repository import StarRepository
 from services.star_service import StarService
 
+from repositories.economy_repository import EconomyRepository
+from services.economy_service import EconomyService
+
 from core.logger import setup_logger
 from core.settings import settings
 
@@ -44,6 +47,9 @@ async def load_cogs():
     await bot.load_extension("cogs.onboarding")
     logger.info("Loaded cog: onboarding")
 
+    await bot.load_extension("cogs.economy")
+    logger.info("Loaded cog: economy")
+
 
 async def main():
     async with bot:
@@ -53,9 +59,11 @@ async def main():
 
         player_repository = PlayerRepository(database)
         star_repository = StarRepository(database)
+        economy_repository = EconomyRepository(database)
 
         bot.player_service = PlayerService(player_repository)
         bot.star_service = StarService(star_repository)
+        bot.economy_service = EconomyService(economy_repository)
 
         await load_cogs()
         await bot.start(settings.DISCORD_TOKEN)
